@@ -1,0 +1,13 @@
+# 1. Dependencies
+/node_modules
+
+# 2. Build-mapper
+/.next
+/.turbo
+/out
+
+# 3. Sikkerhed
+.env.local
+
+# 4. OS-filer
+.DS_Store
