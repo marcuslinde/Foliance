@@ -1,6 +1,5 @@
-import Main from "@/components/Main";
 import React from "react";
 
-export default function page() {
-  return <Main>main</Main>;
+export default function Home() {
+  return <div></div>;
 }
