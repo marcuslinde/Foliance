@@ -1,0 +1,11 @@
+{
+  // This makes sure Prettier runs when you save
+  "editor.formatOnSave": true,
+
+  // This tells VS Code to use the Prettier extension as the default
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // This helps your editor match the project's tab settings
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false
+}
