@@ -78,7 +78,7 @@ body {
 }
 
 h1 {
-  font-family: var(--font-geist-mono);
+  font-family: var(--font-geist-sans);
   line-height: 1.2;
 }
 
@@ -127,4 +127,10 @@ h1 {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.header-shadow {
+  /* 3% sort, 1px ned, 2px blur. 
+     Dette er den 'shadow-sm-men-lysere' du bad om. */
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.05); 
 }

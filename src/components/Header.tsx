@@ -1,20 +1,29 @@
 "use client"
-import React from 'react'
 import { PanelLeft } from 'lucide-react';
+import { Button } from './ui/button';
 
-export default function Header() {
+export default function Header({
+  title, 
+  onToggleSidebar,
+}: {
+  title: string; 
+  onToggleSidebar: () => void;
+}) {
   return (
-    <div className='flex items-center h-16 gap-2 border-b shrink-0'>
+    <div className='flex items-center h-16 shrink-0 px-4 gap-4 header-shadow'>
       
-      {/* sidebar toggle */}
-      <div className='border-2'>
-        <button className=''>
-          <PanelLeft size={20} />
-        </button>
-      </div>
+      {/* button-tile */}
+      <Button variant="ghost" size="icon" onClick={onToggleSidebar} className='flex items-center justify-center'>
+        <PanelLeft size={20} />
+      </Button>
+
+      {/* vertical line */}
+      <div className="h-1/2 w-px bg-border"></div>
 
       {/* rest of header */}
-      <div className='border-2 mr-auto'></div>
+      <div className='mr-auto p-2'>
+        <h1 className='text-md font-medium'> {title} </h1>
+      </div>
     </div>
   )
 }

@@ -6,15 +6,19 @@ import { LayoutDashboard, Wallet, Moon, LogOut } from "lucide-react";
 // 1. Korrekt import af shadcn Button (som du selv fangede)
 import { Button } from "@/components/ui/button";
 
-// 2. Prop-typer til vores hjælpe-komponent
-type SidebarLinkProps = {
-  href: string;
-  currentPath: string;
-  children: React.ReactNode;
-};
-
+// --- SIDEBARLINK COMPONENT ---
 // Bruger shadcn's Button med "asChild" til at style et Next.js Link
-function SidebarLink({ href, currentPath, children }: SidebarLinkProps) {
+function SidebarLink({ 
+  href, 
+  currentPath, 
+  children, 
+  onLinkClick
+}: {
+  href: string,
+  currentPath: string,
+  children: React.ReactNode,
+  onLinkClick: () => void,
+}) {
   const isActive = href === currentPath;
 
   return (
@@ -23,6 +27,12 @@ function SidebarLink({ href, currentPath, children }: SidebarLinkProps) {
       variant={isActive ? "default" : "ghost"}
       asChild
       className="w-full justify-start gap-3"
+      onClick={() => {
+        // Check if screen width is less than 1024px (lg breakpoint)
+        if (window.innerWidth < 1024) {
+          setTimeout(onLinkClick, 150); //vi venter 150ms med at luk
+        }
+      }}
     >
       <Link href={href}>
         {children}
@@ -33,14 +43,34 @@ function SidebarLink({ href, currentPath, children }: SidebarLinkProps) {
 
 
 // --- SIDEBAR KOMPONENT ---
-export default function Sidebar({ currentPath }: { currentPath: string }) {
-  
-  const handleThemeToggle = () => {
-    // Logik for dark mode (f.eks. next-themes)
-  };
+export default function Sidebar({
+  currentPath,
+  isOpen,
+  onLinkClick,
+}: { 
+  currentPath: string,
+  isOpen: boolean,
+  onLinkClick: () => void
+}) {
   
   return (
-    <div className="flex flex-col w-[280px] h-screen p-2">
+    <div
+      className={
+        // general (mobile oriented)
+        "flex flex-col fixed top-0 left-0 h-full w-[280px] bg-background p-2 shadow-lg z-50 transition-all duration-300 " +
+
+        // desktop ONLY brah
+        "lg:static lg:h-screen lg:z-10 lg:translate-x-0 " +
+
+        // Mobile conditional
+        (isOpen ? "translate-x-0" : "-translate-x-full") + " " +
+
+        // Desktop conditional  
+        (isOpen ? "lg:w-[280px]" : "lg:w-0 lg:p-0 lg:overflow-hidden lg:shadow-none")
+        
+      }
+    >
+
 
     {/* --- PROFIL SEKTION ---*/}
       <div className="p-4">
@@ -69,14 +99,16 @@ export default function Sidebar({ currentPath }: { currentPath: string }) {
           
           <SidebarLink 
             href="/dashboard" 
-            currentPath={currentPath}>
+            currentPath={currentPath}
+            onLinkClick={onLinkClick}>
             <LayoutDashboard size={20} />
             Dashboard
           </SidebarLink>
 
           <SidebarLink 
             href="/holdings" 
-            currentPath={currentPath}>
+            currentPath={currentPath}
+            onLinkClick={onLinkClick}>
             <Wallet size={20} />
             Holdings
           </SidebarLink>
@@ -86,7 +118,8 @@ export default function Sidebar({ currentPath }: { currentPath: string }) {
         <div className="flex flex-col gap-2">
           <p className="text-[12px] text-slate-700 p-1">Settings</p>
           
-          <Button variant="ghost" className="w-full justify-start gap-3" onClick={handleThemeToggle}>
+          {/* add onClick={handleThemeToggle} when ready */}
+          <Button variant="ghost" className="w-full justify-start gap-3">
             <Moon size={20} />
             Dark Mode
           </Button>
