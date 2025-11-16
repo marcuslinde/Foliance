@@ -2,37 +2,39 @@
 
 import Link from "next/link";
 import { LayoutDashboard, Wallet, Moon, LogOut } from "lucide-react";
-
-// 1. Korrekt import af shadcn Button (som du selv fangede)
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const MOBILE_BREAKPOINT = 1024;
+const SIDEBAR_CLOSE_DELAY = 150;
 
 // --- SIDEBARLINK COMPONENT ---
-// Bruger shadcn's Button med "asChild" til at style et Next.js Link
 function SidebarLink({ 
   href, 
   currentPath, 
   children, 
   onLinkClick
 }: {
-  href: string,
-  currentPath: string,
-  children: React.ReactNode,
-  onLinkClick: () => void,
+  href: string;
+  currentPath: string;
+  children: React.ReactNode;
+  onLinkClick: () => void;
 }) {
   const isActive = href === currentPath;
 
+  const handleClick = () => {
+    // Close sidebar on mobile after link click
+    if (typeof window !== 'undefined' && window.innerWidth < MOBILE_BREAKPOINT) {
+      setTimeout(onLinkClick, SIDEBAR_CLOSE_DELAY);
+    }
+  };
+
   return (
     <Button
-      // Vælg variant baseret på om linket er aktivt
       variant={isActive ? "default" : "ghost"}
       asChild
       className="w-full justify-start gap-3"
-      onClick={() => {
-        // Check if screen width is less than 1024px (lg breakpoint)
-        if (window.innerWidth < 1024) {
-          setTimeout(onLinkClick, 150); //vi venter 150ms med at luk
-        }
-      }}
+      onClick={handleClick}
     >
       <Link href={href}>
         {children}
@@ -41,66 +43,53 @@ function SidebarLink({
   );
 }
 
-
-// --- SIDEBAR KOMPONENT ---
+// --- SIDEBAR COMPONENT ---
 export default function Sidebar({
   currentPath,
   isOpen,
   onLinkClick,
 }: { 
-  currentPath: string,
-  isOpen: boolean,
-  onLinkClick: () => void
+  currentPath: string;
+  isOpen: boolean;
+  onLinkClick: () => void;
 }) {
   
   return (
     <div
-      className={
-        // general (mobile oriented)
-        "flex flex-col fixed top-0 left-0 h-full w-[280px] bg-background p-2 shadow-lg z-50 transition-all duration-300 " +
-
-        // desktop ONLY brah
-        "lg:static lg:h-screen lg:z-10 lg:translate-x-0 " +
-
-        // Mobile conditional
-        (isOpen ? "translate-x-0" : "-translate-x-full") + " " +
-
-        // Desktop conditional  
-        (isOpen ? "lg:w-[280px]" : "lg:w-0 lg:p-0 lg:overflow-hidden lg:shadow-none")
-        
-      }
+      className={cn(
+        "sidebar-base sidebar-desktop",
+        isOpen 
+          ? "translate-x-0 lg:w-[280px]" 
+          : "-translate-x-full sidebar-closed-desktop"
+      )}
     >
-
-
-    {/* --- PROFIL SEKTION ---*/}
+      {/* --- PROFILE SECTION --- */}
       <div className="p-4">
         <div className="flex items-center gap-2">
-          <div className="avatar rounded-full min-h-10 min-w-10 bg-emerald-500 text-white text-sm font-bold flex items-center justify-center">
+          <div className="avatar-circle bg-emerald-500 text-white">
             <p>ML</p>
           </div>
           <div className="flex flex-col gap-1 grow min-w-0">
-            <p className="truncate text-[16px] font-semibold">Marcus Linde</p>
-            <p className="truncate text-[12px] text-slate-500">
+            <p className="truncate text-base font-semibold">Marcus Linde</p>
+            <p className="truncate text-xs text-slate-500">
               marcus.h.linde@gmail.com
             </p>
           </div>
         </div>
       </div>
 
-
-    {/* --- MENU SEKTION ---*/}
+      {/* --- MENU SECTION --- */}
       <div className="flex flex-col grow p-4 gap-8">
         
-      {/* Navigation sektion */}
-        <div className="flex flex-col gap-2">
-          <p className="text-[12px] text-slate-700 p-1">
-            Navigation
-          </p>
+        {/* Navigation section */}
+        <nav className="flex flex-col gap-2" aria-label="Main navigation">
+          <p className="sidebar-section-label">Navigation</p>
           
           <SidebarLink 
             href="/dashboard" 
             currentPath={currentPath}
-            onLinkClick={onLinkClick}>
+            onLinkClick={onLinkClick}
+          >
             <LayoutDashboard size={20} />
             Dashboard
           </SidebarLink>
@@ -108,35 +97,39 @@ export default function Sidebar({
           <SidebarLink 
             href="/holdings" 
             currentPath={currentPath}
-            onLinkClick={onLinkClick}>
+            onLinkClick={onLinkClick}
+          >
             <Wallet size={20} />
             Holdings
           </SidebarLink>
-        </div>
+        </nav>
         
-      {/* Settings sektion */}
+        {/* Settings section */}
         <div className="flex flex-col gap-2">
-          <p className="text-[12px] text-slate-700 p-1">Settings</p>
+          <p className="sidebar-section-label">Settings</p>
           
-          {/* add onClick={handleThemeToggle} when ready */}
-          <Button variant="ghost" className="w-full justify-start gap-3">
+          <Button 
+            variant="ghost" 
+            className="w-full justify-start gap-3"
+            aria-label="Toggle dark mode"
+          >
             <Moon size={20} />
             Dark Mode
           </Button>
-          
         </div>
       </div>
 
-    {/* --- LOGOUT SEKTION ---*/}
-      <div className="mt-auto p-4 gap-3">
-        {/* Bruger shadcn Button med "asChild" til logud-linket */}
-        <Button variant="ghost" asChild className="w-full justify-start gap-3 text-slate-500 hover:text-slate-900">
-
+      {/* --- LOGOUT SECTION --- */}
+      <div className="mt-auto p-4">
+        <Button 
+          variant="ghost" 
+          asChild 
+          className="w-full justify-start gap-3 text-slate-500 hover:text-slate-900"
+        >
           <Link href="/login">
             <LogOut size={16} />
             Logout
           </Link>
-
         </Button>
       </div>
     </div>

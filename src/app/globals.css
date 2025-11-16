@@ -129,8 +129,44 @@ h1 {
   }
 }
 
-.header-shadow {
-  /* 3% sort, 1px ned, 2px blur. 
-     Dette er den 'shadow-sm-men-lysere' du bad om. */
-  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.05); 
+@layer components {
+  /* ==================== */
+  /* SIDEBAR COMPONENTS   */
+  /* ==================== */
+  
+  .sidebar-base {
+    @apply flex flex-col fixed top-0 left-0 h-full w-[280px] bg-background p-2 shadow-lg z-50 transition-all duration-300;
+  }
+  
+  .sidebar-desktop {
+    @apply lg:static lg:h-screen lg:z-10 lg:translate-x-0;
+  }
+  
+  .sidebar-closed-desktop {
+    @apply lg:w-0 lg:p-0 lg:overflow-hidden lg:shadow-none;
+  }
+  
+  .sidebar-section-label {
+    @apply text-xs text-slate -700 dark:text-slate-300 p-1;
+  }
+
+  /* ==================== */
+  /* LAYOUT COMPONENTS    */
+  /* ==================== */
+  
+  .mobile-overlay {
+    @apply fixed inset-0 bg-black/50 z-40 lg:hidden transition-opacity duration-300;
+  }
+  
+  .header-shadow {
+    @apply border-b border-border;
+  }
+  
+  /* ==================== */
+  /* UTILITY COMPONENTS   */
+  /* ==================== */
+  
+  .avatar-circle {
+    @apply rounded-full min-h-10 min-w-10 text-sm font-bold flex items-center justify-center;
+  }
 }
